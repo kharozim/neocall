@@ -16,7 +16,7 @@ android {
     minSdk = 24
     targetSdk = 36
     versionCode = 1
-    versionName = "1.0.1"
+    versionName = "1.0.2"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -25,19 +25,19 @@ android {
   val keystoreProperties = Properties()
   keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 
-  signingConfigs {
-    register("release") {
-      keyAlias = keystoreProperties["keyAlias"] as String
-      keyPassword = keystoreProperties["keyPassword"] as String
-      storeFile = file(keystoreProperties["storeFile"] as String)
-      storePassword = keystoreProperties["storePassword"] as String
-    }
-
-    // You can define additional signing configurations if needed
-    // register("debug") {
-    //     ...
-    // }
-  }
+//  signingConfigs {
+//    register("release") {
+//      keyAlias = keystoreProperties["keyAlias"] as String
+//      keyPassword = keystoreProperties["keyPassword"] as String
+//      storeFile = file(keystoreProperties["storeFile"] as String)
+//      storePassword = keystoreProperties["storePassword"] as String
+//    }
+//
+//    // You can define additional signing configurations if needed
+//    // register("debug") {
+//    //     ...
+//    // }
+//  }
 
   buildTypes {
     release {
