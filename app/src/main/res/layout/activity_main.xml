@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/background_dark"
+    tools:context=".MainActivity2"
+    >
+
+  <LinearLayout
+      android:id="@+id/lRemoteVideo"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical"
+      />
+
+  <TextView
+      android:id="@+id/tvStatus"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="@string/call_end"
+      android:textColor="@color/purple_100"
+      android:textSize="24sp"
+      android:visibility="gone"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintVertical_bias="0.35"
+      tools:visibility="visible"
+      />
+
+  <FrameLayout
+      android:id="@+id/lLocalVideo"
+      android:layout_width="120dp"
+      android:layout_height="150dp"
+      android:layout_margin="16dp"
+      android:background="@android:color/darker_gray"
+      app:layout_constraintBottom_toTopOf="@id/lBottom"
+      app:layout_constraintStart_toStartOf="parent"
+      />
+
+  <LinearLayout
+      android:id="@+id/lBottom"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="12dp"
+      android:gravity="center"
+      android:orientation="horizontal"
+      app:layout_constraintBottom_toBottomOf="parent"
+      >
+
+    <ImageView
+        android:id="@+id/btnMuteAudio"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_call_end"
+        />
+
+    <Space
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        />
+
+    <ImageView
+        android:id="@+id/btnCallEnd"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_call_end"
+        />
+
+    <Space
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        />
+
+    <ImageView
+        android:id="@+id/btnMuteVideo"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_call_end"
+        />
+  </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
