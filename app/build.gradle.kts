@@ -15,8 +15,8 @@ android {
     applicationId = "com.prototype.neocall"
     minSdk = 24
     targetSdk = 36
-    versionCode = 2
-    versionName = "1.0.4"
+    versionCode = 3
+    versionName = "1.0.5"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -24,7 +24,7 @@ android {
 //  val keystorePropertiesFile = rootProject.file("keystore.properties")
 //  val keystoreProperties = Properties()
 //  keystoreProperties.load(FileInputStream(keystorePropertiesFile))
-
+//
 //  signingConfigs {
 //    register("release") {
 //      keyAlias = keystoreProperties["keyAlias"] as String
@@ -42,6 +42,10 @@ android {
   buildTypes {
     release {
       isMinifyEnabled = false
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+    }
+    debug {
+      isMinifyEnabled = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
   }
