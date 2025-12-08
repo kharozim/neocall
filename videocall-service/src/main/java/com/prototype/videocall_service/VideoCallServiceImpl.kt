@@ -10,10 +10,7 @@ import io.agora.rtc2.IRtcEngineEventHandler
 import io.agora.rtc2.RtcEngine
 import io.agora.rtc2.RtcEngineConfig
 import io.agora.rtc2.video.VideoCanvas
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 
 /*
@@ -114,12 +111,8 @@ internal class VideoCallServiceImpl : VideoCallService {
   }
 
   // --- View Handling ---
-  override fun getLocalVideoView(): View? {
+  override fun createLocalVideoView(surfaceView: SurfaceView): View? {
     if (appContext == null) return null
-    // Buat SurfaceView secara manual
-    val surfaceView = SurfaceView(appContext).apply {
-      setZOrderMediaOverlay(true)
-    }
 
     rtcEngine?.setupLocalVideo(
       // Gunakan SurfaceView yang baru dibuat di VideoCanvas
@@ -131,10 +124,9 @@ internal class VideoCallServiceImpl : VideoCallService {
     return surfaceView
   }
 
-  override fun getRemoteVideoView(remoteUid: Int): View? {
+  override fun createRemoteVideoView(remoteUid: Int, surfaceView: SurfaceView): View? {
     if (appContext == null) return null
     // Buat SurfaceView secara manual
-    val surfaceView = SurfaceView(appContext)
 
     rtcEngine?.setupRemoteVideo(
       // Gunakan SurfaceView yang baru dibuat di VideoCanvas

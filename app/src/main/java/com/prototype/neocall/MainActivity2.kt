@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.SurfaceView
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.LinearLayout
@@ -149,15 +150,16 @@ class MainActivity2 : AppCompatActivity() {
         binding.lRemoteVideo.isVisible = true
         binding.tvStatus.isVisible = false
         remoteUids.forEach { uid ->
-          val surface = videoService.getRemoteVideoView(uid)
-          surface?.id = uid
-          surface?.layoutParams = LinearLayout.LayoutParams(
+          val surfaceView = SurfaceView(this@MainActivity2)
+          val remoteView = videoService.createRemoteVideoView(uid, surfaceView = surfaceView)
+          remoteView?.id = uid
+          remoteView?.layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             0,
           ).apply {
             weight = 1f
           }
-          binding.lRemoteVideo.addView(surface)
+          binding.lRemoteVideo.addView(remoteView)
         }
       }
     }
@@ -170,7 +172,11 @@ class MainActivity2 : AppCompatActivity() {
   }
 
   private fun setView() {
-    val surface = videoService.getLocalVideoView()
+    // Buat SurfaceView secara manual
+    val surfaceView = SurfaceView(this).apply {
+      setZOrderMediaOverlay(true)
+    }
+    val surface = videoService.createLocalVideoView(surfaceView = surfaceView)
     binding.lLocalVideo.addView(surface)
 
     binding.btnCallEnd.setOnClickListener {

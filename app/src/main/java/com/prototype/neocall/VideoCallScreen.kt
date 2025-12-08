@@ -35,7 +35,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -208,7 +207,8 @@ private fun LocalVideoView(videoService: VideoCallService, modifier: Modifier = 
   // ⭐ Menggunakan AndroidView untuk menyematkan SurfaceView/TextureView ⭐
   AndroidView(
     factory = { context ->
-      videoService.getLocalVideoView() ?: View(context)
+      val surfaceView = SurfaceView(context)
+      videoService.createLocalVideoView(surfaceView = surfaceView) ?: View(context)
     },
     modifier = modifier
   )

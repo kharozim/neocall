@@ -2,8 +2,6 @@ package com.prototype.videocall_service
 
 import android.view.SurfaceView
 import android.view.View
-import android.view.WindowManager
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 /*
@@ -61,13 +59,13 @@ interface VideoCallService {
   /**
    * Mendapatkan tampilan (View) untuk video lokal.
    */
-  fun getLocalVideoView(): View?
+  fun createLocalVideoView(surfaceView: SurfaceView): View?
 
   /**
    * Mendapatkan tampilan (View) untuk video remote (user lain).
    * @param remoteUid UID dari user remote yang videonya akan ditampilkan.
    */
-  fun getRemoteVideoView(remoteUid: Int): View?
+  fun createRemoteVideoView(remoteUid: Int, surfaceView: SurfaceView): View?
 
   fun setupRemoteVideo(remoteUid: Int, surfaceView: SurfaceView)
 
