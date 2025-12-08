@@ -16,14 +16,14 @@ android {
     minSdk = 24
     targetSdk = 36
     versionCode = 2
-    versionName = "1.0.3"
+    versionName = "1.0.4"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
-  val keystorePropertiesFile = rootProject.file("keystore.properties")
-  val keystoreProperties = Properties()
-  keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+//  val keystorePropertiesFile = rootProject.file("keystore.properties")
+//  val keystoreProperties = Properties()
+//  keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 
 //  signingConfigs {
 //    register("release") {
