@@ -1,6 +1,3 @@
-import java.io.FileInputStream
-import java.util.Properties
-
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.android)
@@ -8,11 +5,11 @@ plugins {
 }
 
 android {
-  namespace = "com.prototype.neocall"
+  namespace = "com.neo.neocall"
   compileSdk = 36
 
   defaultConfig {
-    applicationId = "com.prototype.neocall"
+    applicationId = "com.neo.neocall"
     minSdk = 24
     targetSdk = 36
     versionCode = 3

@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-  namespace = "com.prototype.videocall_service"
+  namespace = "com.neo.videocall_service"
   compileSdk = 36
 
   defaultConfig {

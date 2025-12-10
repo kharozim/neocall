@@ -20,9 +20,9 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
--keep class com.prototype.videocall_service.VideoCallService { *; }
--keep class com.prototype.videocall_service.VideoCallService$* { *; }
--keep class com.prototype.videocall_service.VideoCallServiceImpl { *; }
+-keep class com.neo.videocall_service.VideoCallService { *; }
+-keep class com.neo.videocall_service.VideoCallService$* { *; }
+-keep class com.neo.videocall_service.VideoCallServiceImpl { *; }
 
 -keep class io.agora.** { *; }
 -dontwarn io.agora.**
