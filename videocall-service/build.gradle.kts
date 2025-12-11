@@ -2,7 +2,6 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.kotlin.compose)
 
   // plugin publikasi Maven
   `maven-publish`
@@ -31,9 +30,6 @@ android {
   }
   kotlinOptions {
     jvmTarget = "17"
-  }
-  buildFeatures {
-    compose = true
   }
 }
 

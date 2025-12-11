@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 rootProject.name = "NeoCall"
 include(":app")
 include(":videocall-service")
+include(":voicecall-service")
