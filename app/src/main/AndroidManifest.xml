@@ -24,6 +24,9 @@
       android:supportsRtl="true"
       android:theme="@style/Theme.NeoCall">
     <activity
+        android:name=".HitCallActivity"
+        android:exported="false" />
+    <activity
         android:name=".MainActivity2"
         android:theme="@style/Theme.NeoCall" />
     <activity

@@ -7,6 +7,7 @@ package com.neo.neocall
  * All Rights Reserved
  */
 import android.app.Activity
+import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -86,6 +87,19 @@ fun HomeScreen(
         .padding(vertical = 8.dp)
     ) {
       Text("Video Call (A/V)")
+    }
+
+    // --- Tombol Request Call ---
+    Button(
+      onClick = {
+        val intent = Intent(context, HitCallActivity::class.java)
+        activity?.startActivity(intent)
+      },
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(vertical = 8.dp)
+    ) {
+      Text("Request Call")
     }
 
     // --- Tombol Voice Call ---

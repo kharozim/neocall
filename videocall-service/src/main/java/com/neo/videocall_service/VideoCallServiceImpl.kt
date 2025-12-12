@@ -4,14 +4,24 @@ import android.content.Context
 import android.util.Log
 import android.view.SurfaceView
 import android.view.View
+import com.neo.videocall_service.internal.Api
+import com.neo.videocall_service.internal.Network
+import com.neo.videocall_service.internal.Repo
 import io.agora.rtc2.ChannelMediaOptions
 import io.agora.rtc2.Constants
 import io.agora.rtc2.IRtcEngineEventHandler
 import io.agora.rtc2.RtcEngine
 import io.agora.rtc2.RtcEngineConfig
 import io.agora.rtc2.video.VideoCanvas
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /*
  * Created by kharozim
@@ -23,6 +33,9 @@ internal class VideoCallServiceImpl : VideoCallService {
 
   private var appContext: Context? = null
   private var rtcEngine: RtcEngine? = null
+  private var repo: Repo? = null
+  private var listener: RequestCallListener? = null
+  private var token: String? = null
 
   override val remoteUids = MutableStateFlow<List<Int>>(emptyList())
   override val isMuted = MutableStateFlow(false)
@@ -64,6 +77,7 @@ internal class VideoCallServiceImpl : VideoCallService {
   ) {
     try {
       this.appContext = appContext
+      this.token = "reqres_a614bc9cf99b4db3b4ecc72ca8face55"
       // 1. Inisialisasi RtcEngine
       val config = RtcEngineConfig().apply {
         this.mContext = appContext
@@ -142,5 +156,37 @@ internal class VideoCallServiceImpl : VideoCallService {
     rtcEngine?.setupRemoteVideo(
       VideoCanvas(surfaceView, VideoCanvas.RENDER_MODE_HIDDEN, remoteUid)
     )
+  }
+
+  override fun requestCall(
+    context: Context,
+    scope: CoroutineScope,
+    userId: Int,
+    listener: RequestCallListener,
+  ) {
+    if (repo == null) {
+      val api = Network.getRetrofit(context).create(Api::class.java)
+      repo = Repo(api = api)
+      this.listener = listener
+    }
+    repo?.let {
+      scope.launch(Dispatchers.IO) {
+        withContext(Dispatchers.Main) {
+          listener.onLoading()
+        }
+        it.getDetailUser(userId, token = token.orEmpty()).fold(
+          onSuccess = { data ->
+            withContext(Dispatchers.Main) {
+              listener.onSuccess(data.firstName)
+            }
+          },
+          onFailure = { e ->
+            withContext(Dispatchers.Main) {
+              listener.onError(e.message.orEmpty(), 0)
+            }
+          }
+        )
+      }
+    }
   }
 }

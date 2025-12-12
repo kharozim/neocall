@@ -1,7 +1,9 @@
 package com.neo.videocall_service
 
+import android.content.Context
 import android.view.SurfaceView
 import android.view.View
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
 
 /*
@@ -16,6 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
  */
 interface VideoCallService {
   companion object {
+    @JvmStatic
     fun build(): VideoCallService = VideoCallServiceImpl()
   }
 
@@ -69,4 +72,9 @@ interface VideoCallService {
 
   fun setupRemoteVideo(remoteUid: Int, surfaceView: SurfaceView)
 
+  fun requestCall(
+    context: Context,
+    scope: CoroutineScope,
+    userId: Int, listener: RequestCallListener,
+  )
 }

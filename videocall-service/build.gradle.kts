@@ -43,7 +43,7 @@ publishing {
       // Format yang digunakan JitPack: com.github.[User]:[Repo]:[Versi Tag]
       groupId = "com.github.kharozim"
       artifactId = "neocall"
-      version = "1.0.4"
+      version = "1.0.0"
 
       // Ini akan mengambil komponen 'release' yang berisi AAR yang di-generate Android
       afterEvaluate {
@@ -64,4 +64,13 @@ dependencies {
 
   implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.agora.full.sdk)
+  implementation(libs.retrofit)
+  implementation(platform(libs.okhttp.bom))
+  implementation(libs.okhttp)
+  implementation(libs.logging.interceptor)
+  implementation(libs.converter.gson)
+
+  // chucker
+  debugImplementation(libs.library)
+  releaseImplementation(libs.library.no.op)
 }
