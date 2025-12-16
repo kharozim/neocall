@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    >
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center_vertical"
+      android:orientation="vertical"
+      tools:context=".SettingActivity"
+      >
+
+    <TextView
+        android:id="@+id/text_app_id_display"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="appId: \n"
+        />
+
+    <TextView
+        android:id="@+id/text_token_call_display"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:text="token call: \n"
+        />
+
+    <TextView
+        android:id="@+id/text_channel_name_display"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="channel name: \n"
+        />
+
+    <TextView
+        android:id="@+id/text_user_id_display"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="User ID: \n"
+        />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_app_id"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        >
+
+      <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/et_app_id"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:hint="App ID"
+          android:singleLine="true"
+          />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_token_call"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        >
+
+      <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/et_token_call"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:hint="Token Call"
+          android:singleLine="true"
+          />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_channel_name"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        >
+
+      <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/et_channel_name"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:hint="Channel Name"
+          android:singleLine="true"
+          />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_user_id"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        >
+
+      <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/et_user_id"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:hint="User ID"
+          android:inputType="number"
+          android:singleLine="true"
+          />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal"
+        >
+
+      <Button
+          android:id="@+id/btn_back"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginEnd="16dp"
+          android:text="Kembali"
+          />
+
+      <Button
+          android:id="@+id/btn_clear"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="Hapus"
+          />
+
+    </LinearLayout>
+
+  </LinearLayout>
+</ScrollView>

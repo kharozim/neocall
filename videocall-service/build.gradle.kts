@@ -2,7 +2,7 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.kotlin.compose)
+//  alias(libs.plugins.kotlin.compose)
 
   // plugin publikasi Maven
   `maven-publish`
@@ -10,7 +10,7 @@ plugins {
 
 android {
   namespace = "com.neo.videocall_service"
-  compileSdk = 36
+  compileSdk = 34
 
   defaultConfig {
     minSdk = 24
@@ -31,9 +31,6 @@ android {
   }
   kotlinOptions {
     jvmTarget = "17"
-  }
-  buildFeatures {
-    compose = true
   }
 }
 
@@ -62,6 +59,5 @@ dependencies {
   androidTestImplementation(libs.androidx.junit)
   androidTestImplementation(libs.androidx.espresso.core)
 
-  implementation(libs.androidx.compose.material.icons.extended)
-  implementation(libs.agora.full.sdk)
+  implementation(libs.agora.lite.sdk)
 }

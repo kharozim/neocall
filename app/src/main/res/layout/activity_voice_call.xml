@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    tools:context=".VoiceCallActivity"
+    >
+
+  <LinearLayout
+      android:id="@+id/call_display_container"
+      android:layout_width="0dp"
+      android:layout_height="0dp"
+      android:gravity="center"
+      android:orientation="vertical"
+      app:layout_constraintBottom_toTopOf="@id/control_buttons_container"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      >
+
+    <TextView
+        android:id="@+id/text_call_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Calling..."
+        android:textColor="@android:color/white"
+        android:textSize="20sp"
+        />
+
+    <ImageView
+        android:id="@+id/image_remote_user"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginTop="18dp"
+        android:contentDescription="Remote User Icon"
+        android:src="@drawable/round_account_circle"
+        android:visibility="gone"
+        />
+
+    <TextView
+        android:id="@+id/text_remote_user_id"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="User ID"
+        android:textColor="@android:color/white"
+        android:textSize="24sp"
+        android:visibility="gone"
+        />
+
+  </LinearLayout>
+
+  <LinearLayout
+      android:id="@+id/control_buttons_container"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:gravity="center"
+      android:orientation="horizontal"
+      android:padding="16dp"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      >
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/btn_mute"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="32dp"
+        android:background="@color/white_alpha_80"
+        android:src="@drawable/ic_mic"
+        android:tint="@color/blue_500"
+        app:contentPadding="8dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+        />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/btn_end_call"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:src="@drawable/ic_call_end"
+        app:iconTint="@android:color/white"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+        />
+
+    <View
+        android:id="@+id/space_placeholder"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="32dp"
+        />
+
+  </LinearLayout>
+
+  <LinearLayout
+      android:id="@+id/permission_alert_container"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="#99000000"
+      android:gravity="center"
+      android:orientation="vertical"
+      android:visibility="gone"
+      >
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="Izin Mikrofon Diperlukan untuk Panggilan."
+        android:textColor="@android:color/white"
+        />
+
+    <Button
+        android:id="@+id/btn_request_permission"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Beri Izin"
+        />
+
+  </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

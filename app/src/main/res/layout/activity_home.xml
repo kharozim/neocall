@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".HomeActivity"
+    >
+
+  <TextView
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="48dp"
+      android:text="Pilih Jenis Panggilan"
+      android:textAppearance="@style/TextAppearance.AppCompat.Headline"
+      android:textSize="24sp"
+      />
+
+  <Button
+      android:id="@+id/btn_video_call"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="8dp"
+      android:text="Video Call (A/V)"
+      />
+
+  <Button
+      android:id="@+id/btn_voice_call"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="8dp"
+      android:text="Voice Call (Audio Only)"
+      />
+
+
+  <Button
+      android:id="@+id/btn_setting_call"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="Setting (server)"
+      />
+
+</LinearLayout>
