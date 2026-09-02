@@ -18,7 +18,6 @@ fun AppNavigation() {
   ) {
     composable(Routes.HOME) {
       HomeScreen(
-        onNavigateToVideoCall = { navController.navigate(Routes.VIDEO_CALL) },
         onNavigateToVoiceCall = { navController.navigate(Routes.VOICE_CALL) },
         onNavigateToSettingCall = { navController.navigate(Routes.SETTING_CALL) },
       )

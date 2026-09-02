@@ -19,6 +19,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "NeoCall"
+rootProject.name = "NeoCall-Agora"
 include(":app")
 include(":videocall-service")

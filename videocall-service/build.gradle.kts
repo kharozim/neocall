@@ -4,7 +4,6 @@ plugins {
   alias(libs.plugins.devtools.ksp)
   alias(libs.plugins.kotlin.compose)
 
-  // plugin publikasi Maven
   `maven-publish`
 }
 
